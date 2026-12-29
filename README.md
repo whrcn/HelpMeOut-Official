@@ -12,7 +12,7 @@ This release contains the **dataset**. The symbolic simulator, baselines, and th
 
 ## Download
 
-Download `HelpMeOut_v1.0.tar.gz` (69 MB; 761 MB unpacked) from [Google Drive](https://drive.google.com/file/d/1DNhPMcixl8WYiG7GEkp9f7LJ81GPdwux/view?usp=sharing) and unpack it:
+Download `HelpMeOut_v1.0.tar.gz` (69 MB; 762 MB unpacked) from [Google Drive](https://drive.google.com/file/d/1DNhPMcixl8WYiG7GEkp9f7LJ81GPdwux/view?usp=sharing) and unpack it:
 
 ```bash
 tar -xzf HelpMeOut_v1.0.tar.gz
@@ -43,7 +43,7 @@ Each episode is one JSON file named `<CATEGORY>__<task_name>__<index>.json`. Cor
 | `CAPTURE_ERROR` | the step that applies a needed action to an unrelated object of a different kind |
 | `SPATIAL_MISREACH` | the step of leaving, empty-handed, a storage place the task never uses |
 
-Full definitions are in Appendix A.5 of the paper. Category counts over the 20,000 episodes: OMISSION 5,280, SEQUENCE 1,478, OBJECT_SUBSTITUTION 1,142, PERSEVERATION 1,008, SPATIAL_MISREACH 874, CAPTURE_ERROR 874, ANTICIPATION 672, TOOL_SUBSTITUTION 336, ACTION_ADDITION 336. About 6.8% of errorful episodes contain more than one error.
+Full definitions are in Appendix A.5 of the paper. Category counts over the 20,000 episodes: OMISSION 5,280, SEQUENCE 1,478, OBJECT_SUBSTITUTION 1,070, PERSEVERATION 1,008, SPATIAL_MISREACH 874, CAPTURE_ERROR 874, ANTICIPATION 672, TOOL_SUBSTITUTION 408, ACTION_ADDITION 336. About 6.8% of errorful episodes contain more than one error.
 
 ## Episode format
 
@@ -82,7 +82,7 @@ Full definitions are in Appendix A.5 of the paper. Category counts over the 20,0
 Notes:
 
 * `labels.has_error[t] = 1` only at the step where an error becomes observable. Later steps that are merely its consequences are labelled 0.
-* `reference_actions` is the paired correct execution. For correct episodes it equals `actions`. It is `null` for 2,734 errorful episodes from an earlier generation round, whose reference was not stored; their actions and labels are complete, so they can be used for training and evaluation like any other episode.
+* `reference_actions` is the paired correct execution. For correct episodes it equals `actions`. It is `null` for 2,399 errorful episodes from an earlier generation round, whose reference was not stored; their actions and labels are complete, so they can be used for training and evaluation like any other episode.
 * Actions and arguments use the PDDL domain of the paper (38 operators). The agent is always `h`; objects are named `<type>#<k>`, e.g. `shirt#0`.
 
 ## Usage
